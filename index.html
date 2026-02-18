@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Country and Capital</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        select {
+            font-size: 16px;
+            padding: 6px;
+        }
+
+        /* Capital styling */
+        #capital {
+            margin-top: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            color: olive;
+            font-family: "Times New Roman", serif;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Select a Country</h2>
+
+    <select id="country" onchange="showCapital()">
+        <option value="">-- Select Country --</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+        <option value="France">France</option>
+        <option value="Japan">Japan</option>
+        <option value="Germany">Germany</option>
+    </select>
+
+    <div id="capital"></div>
+
+    <script>
+        function showCapital() {
+            var country = document.getElementById("country").value;
+            var capital = "";
+
+            if (country === "India") {
+                capital = "New Delhi";
+            } else if (country === "USA") {
+                capital = "Washington, D.C.";
+            } else if (country === "France") {
+                capital = "Paris";
+            } else if (country === "Japan") {
+                capital = "Tokyo";
+            } else if (country === "Germany") {
+                capital = "Berlin";
+            }
+
+            document.getElementById("capital").innerText = capital;
+        }
+    </script>
+
+</body>
+</html>
